@@ -14,6 +14,8 @@ import adminRoutes from './routes/admin.js';
 import siteSettingsRoutes from './routes/siteSettings.js';
 import notificationRoutes from './routes/notifications.js';
 import feedbackRoutes from './routes/feedback.js';
+import siteSettingsRoutes from './routes/siteSettings.js';
+app.use('/api/site-settings', siteSettingsRoutes);
 
 dotenv.config();
 
