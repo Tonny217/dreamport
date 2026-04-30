@@ -61,12 +61,7 @@ function Register() {
 
         <div className="mb-8">
           <Link to="/" className="inline-flex items-center gap-2 mb-6">
-            <div className="w-9 h-9 bg-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-purple-600/25">
-              <span className="text-white font-bold text-sm">DP</span>
-            </div>
-            <span className="text-xl font-bold text-gray-900 dark:text-white">
-              Dream<span className="text-purple-600">Port</span>
-            </span>
+           
           </Link>
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">Create Account</h1>
           <p className="text-gray-500 dark:text-gray-400 mt-2 text-sm">Start your journey to global opportunities</p>
@@ -84,7 +79,7 @@ function Register() {
             <div className="relative">
               <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
               <input type="text" value={name} onChange={(e) => setName(e.target.value)} required
-                placeholder="John Doe"
+                placeholder="name"
                 className="w-full pl-11 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-sm" />
             </div>
           </div>

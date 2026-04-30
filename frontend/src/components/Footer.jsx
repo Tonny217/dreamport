@@ -17,12 +17,7 @@ function Footer() {
           {/* Brand */}
           <div>
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">DP</span>
-              </div>
-              <span className="text-xl font-bold text-white">
-                Dream<span className="text-purple-400">Port</span>
-              </span>
+              <img src="/DREAMPORT_LOGO.png" alt="DreamPort" className="h-16 md:h-16 w-auto" />
             </Link>
             <p className="text-sm text-gray-400 leading-relaxed">
               {hero?.subtext || 'Connecting candidates to verified international opportunities.'}
