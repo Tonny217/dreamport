@@ -14,37 +14,26 @@ import adminRoutes from './routes/admin.js';
 import siteSettingsRoutes from './routes/siteSettings.js';
 import notificationRoutes from './routes/notifications.js';
 import feedbackRoutes from './routes/feedback.js';
-import siteSettingsRoutes from './routes/siteSettings.js';
-app.use('/api/site-settings', siteSettingsRoutes);
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// CORS - Allow all origins in development
-// CORS - Allow all origins in development
 app.use(cors({
   origin: ['http://localhost:3000', 'http://192.168.1.105:3000'],
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
 }));
-app.options('*', cors());
 
-// Handle preflight
 app.options('*', cors());
-
-// Handle preflight requests
-app.options('*', cors());
-
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 app.use(compression());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use('/uploads', express.static('uploads'));
 
-// Rate limiting
 const generalLimiter = rateLimit({
   windowMs: 1 * 60 * 1000,
   max: 500,
@@ -54,7 +43,6 @@ app.use('/api', generalLimiter);
 
 connectDB();
 
-// Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/opportunities', opportunityRoutes);
 app.use('/api/applications', applicationRoutes);
