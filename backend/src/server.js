@@ -20,8 +20,31 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Dynamic CORS - allows all Netlify preview URLs automatically
 app.use(cors({
-  origin: ['http://localhost:3000', 'http://192.168.1.105:3000'],
+  origin: function (origin, callback) {
+    const allowedOrigins = [
+      'http://localhost:3000',
+      'http://192.168.1.105:3000',
+      'https://dreamportltd.netlify.app'
+    ];
+    
+    // Allow requests with no origin (like mobile apps or curl requests)
+    if (!origin) return callback(null, true);
+    
+    // Check if origin is in allowed list
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    
+    // Allow all Netlify preview URLs (deploy previews)
+    if (origin.includes('netlify.app')) {
+      return callback(null, true);
+    }
+    
+    // Deny other origins
+    callback(new Error('Not allowed by CORS'));
+  },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
@@ -34,6 +57,8 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use('/uploads', express.static('uploads'));
 
+// Rate limiting
+app.set('trust proxy', 1); // Trust first proxy for rate limiting on Render
 const generalLimiter = rateLimit({
   windowMs: 1 * 60 * 1000,
   max: 500,

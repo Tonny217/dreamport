@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react'
+import { siteSettingsAPI } from '../services/api';  // CORRECT PATH
 
 export function useSiteSettings() {
   const [settings, setSettings] = useState(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/site-settings')
-      .then(r => r.json())
+    siteSettingsAPI.get()
       .then(data => {
         if (data.success) setSettings(data.data)
       })
